@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { authenticate, AuthRequest } from '../middleware/auth';
 
-const JWT_SECRET = 'dev-secret';
+const JWT_SECRET = process.env.JWT_SECRET as string;
 
 /**
  * Build minimal mock request/response/next for unit testing the middleware

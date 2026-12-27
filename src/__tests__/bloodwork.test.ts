@@ -35,7 +35,7 @@ import jwt from 'jsonwebtoken';
 import { app } from '../app';
 import { BloodworkEntry } from '../models/BloodworkEntry';
 
-const JWT_SECRET = 'dev-secret';
+const JWT_SECRET = process.env.JWT_SECRET as string;
 const userId = '64f1234567890abcdef12345';
 
 function makeToken(id: string): string {

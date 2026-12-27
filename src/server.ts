@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { app } from './app';
 import dotenv from 'dotenv';
+import { assertConfig } from './config';
 
 dotenv.config();
 
@@ -9,6 +10,7 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/health
 
 async function start() {
   try {
+    assertConfig();
     await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
 
