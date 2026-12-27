@@ -1,4 +1,5 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
+import os from 'os';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { app } from '../app';
@@ -13,7 +14,9 @@ let mongoServer: MongoMemoryServer;
 export async function connectTestDB(): Promise<void> {
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
-  await mongoose.connect(uri);
+  // Driver >= 7.9 loads the `os` adapter via dynamic import(), which Jest's VM sandbox
+  // does not support; supplying it explicitly avoids a failed handshake in tests only.
+  await mongoose.connect(uri, { runtimeAdapters: { os } });
 }
 
 export async function closeTestDB(): Promise<void> {
