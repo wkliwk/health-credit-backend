@@ -21,6 +21,9 @@
       "/node_modules/",
       "/.claude/"
     ],
+    "setupFiles": [
+      "<rootDir>/src/__tests__/env.ts"
+    ],
     "testTimeout": 30000,
     "coveragePathIgnorePatterns": [
       "/node_modules/",
