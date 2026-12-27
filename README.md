@@ -81,9 +81,9 @@ What the code does as of this writing:
 - Login and register are rate limited (5 attempts per 15 minutes per client, outside tests).
 - Share links expire at a set time, can be limited by view count, and can be revoked by the owner. A share view audit trail is UNVERIFIED on `main` (it is in a separate open PR).
 - `helmet` sets standard security headers.
-- Bloodwork entries (marker, value, unit, date) are stored as plain fields in MongoDB, not client-encrypted. Treat them as sensitive.
+- Bloodwork entries (marker, value, unit, date) are health-related; treat them as sensitive.
 
-Known gaps being tracked in issues and PRs, so check them before relying on this: the JWT secret has a development fallback when `JWT_SECRET` is unset, CORS is open by default, and the JSON body limit is 50 MB. Do not run with these defaults in production. Other aspects (storage bucket access policy, backups, logging, transport security at the host) are UNVERIFIED because they are not defined in this repo.
+Set all required environment variables explicitly in production; see `.env.example`. Aspects such as storage bucket access policy, backups, logging, and transport security at the host are UNVERIFIED because they are not defined in this repo.
 
 To report a vulnerability, do not open a public issue with exploit details; contact the maintainer privately through GitHub.
 
